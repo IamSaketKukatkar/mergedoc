@@ -103,9 +103,9 @@ from mergedoc import Doc
 
 alice, bob = Doc(), Doc()
 alice.get_text("notes").insert(0, "Hello")
-bob.apply_update(alice.encode_update())          # full sync
+bob.apply_update(alice.encode_update())  # full sync
 
-bob.get_text("notes").insert(5, " world")        # both edit "offline"
+bob.get_text("notes").insert(5, " world")  # both edit "offline"
 alice.get_text("notes").insert(0, ">> ")
 
 # Delta sync: each side sends only what the other one lacks.
@@ -113,11 +113,11 @@ alice.apply_update(bob.encode_update(alice.state_vector()))
 bob.apply_update(alice.encode_update(bob.state_vector()))
 assert str(alice.get_text("notes")) == str(bob.get_text("notes")) == ">> Hello world"
 
-doc = alice.get_map("doc")                       # JSON-like nesting
+doc = alice.get_map("doc")  # JSON-like nesting
 doc.set("title", "Plan")
 doc.set_orset("tags").add("draft")
 doc.set_counter("votes").increment(3)
-alice.save_file("plan.mdoc")                     # atomic write
+alice.save_file("plan.mdoc")  # atomic write
 ```
 
 ## Real results
