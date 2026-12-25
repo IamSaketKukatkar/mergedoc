@@ -1,0 +1,10 @@
+Two people each add three items to the top of a shared list while offline:
+  FugueMax (mergedoc): ['bread', 'eggs', 'milk', 'plums', 'pears', 'apples']
+  textbook RGA:        ['plums', 'bread', 'pears', 'eggs', 'apples', 'milk']
+
+20000 random sessions of concurrent typing, sessions that break each rule:
+  algorithm              diverged  forward  backward  tie-break
+  fuguemax                      0        0         0          0
+  plain-fugue                   0        0        46          0
+  rga                           0        0     15862        n/a
+exit code 0

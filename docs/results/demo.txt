@@ -1,0 +1,19 @@
+relay listening on 127.0.0.1:55293
+started 3 editor processes: alice, bob, carol
+
+1. everyone online: alice types a sentence
+   all 3 editors show: 'The quick fox jumps over the dog.'
+
+2. bob and carol go offline; everyone keeps editing
+   alice (online)   -> 'The quick brown fox jumps over the dog.'
+   bob (offline) -> 'The quick red fox jumps over the lazy cat.'
+   carol (offline) -> 'Look! The quick fox jumps over the dog. Twice.'
+   3 different versions of the document exist right now
+
+3. the offline editors reconnect
+   alice  67d577851f1a152e  'Look! The quick red brown fox jumps over the lazy cat. Twice.'
+   bob    67d577851f1a152e  'Look! The quick red brown fox jumps over the lazy cat. Twice.'
+   carol  67d577851f1a152e  'Look! The quick red brown fox jumps over the lazy cat. Twice.'
+
+converged: all 3 processes hold byte-identical documents
+exit code 0

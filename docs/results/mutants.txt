@@ -1,0 +1,12 @@
+planted bug           caught  after     by check                what the bug is
+plain-fugue-order     yes     34 runs   invariant               right siblings ordered by ID only (plain Fugue instead of FugueMax)
+arrival-order         yes     1 run     consistency             concurrent siblings kept in the order they happened to arrive
+no-left-children      yes     1 run     invariant               insert always hangs the new element to the right of its left neighbour
+early-delete-dropped  yes     2 runs    live-updates            a delete that arrives before its target is thrown away instead of kept
+sync-off-by-one       yes     1 run     stuck                   delta sync sends items after the peer's count plus one
+lww-no-tiebreak       yes     1 run     consistency             map compares clocks only, so equal clocks go to whoever arrived first
+clock-not-merged      yes     1 run     local-intent            a replica does not advance its clock when it sees a remote map write
+remove-by-value       yes     2 runs    live-updates            set removal also removes additions the remover had not seen
+duplicate-increment   yes     1 run     snapshot                a counter increment delivered twice is counted twice
+9 of 9 planted bugs caught
+exit code 0

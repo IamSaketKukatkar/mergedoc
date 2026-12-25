@@ -1,0 +1,4 @@
+lossy    10000 stories, 1,368,018 edits, 2,311,439 messages delivered (209,968 duplicates), 518,659 lost, 47,809 partitions, 54,055 syncs, 24,174 save/load cycles -> 0 failed
+reorder  10000 stories, 1,600,000 edits, 3,840,808 messages delivered (767,638 duplicates), 0 lost, 0 partitions, 0 syncs, 0 save/load cycles -> 0 failed
+all checks passed in 388.17 s
+exit code 0

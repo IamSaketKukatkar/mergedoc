@@ -1,0 +1,87 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "implementation": "CPython",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpus": 10,
+    "load_average": [
+      6.27,
+      13.04,
+      11.95
+    ]
+  },
+  "trace": {
+    "edits": 259778,
+    "inserted_chars": 182315,
+    "deleted_chars": 77463,
+    "final_chars": 104852,
+    "final_utf8_bytes": 104852
+  },
+  "repeats": 5,
+  "plain_list": {
+    "seconds": 1.7766305000986904,
+    "median_seconds": 2.0808755829930305
+  },
+  "replay": {
+    "seconds": 0.48287037503905594,
+    "median_seconds": 0.5424212500220165,
+    "ops_per_second": 537987.0321905509
+  },
+  "doc": {
+    "replicas": 1,
+    "items": 182315,
+    "sequence_elements": 182315,
+    "tombstones": 77463,
+    "blocks": 2509,
+    "containers": 1,
+    "pending": 0
+  },
+  "replay_with_updates": {
+    "seconds": 1.4516939579043537,
+    "median_seconds": 1.4587973330635577,
+    "ops_per_second": 178948.1857284934,
+    "updates": 259778,
+    "total_update_bytes": 4492798,
+    "avg_update_bytes": 17.294759371463325
+  },
+  "remote_apply": {
+    "seconds": 1.5385990419890732,
+    "median_seconds": 1.595370375085622,
+    "updates_per_second": 168840.6094833932
+  },
+  "save": {
+    "seconds": 0.03795458399690688,
+    "median_seconds": 0.04053662496153265,
+    "bytes": 166000
+  },
+  "load": {
+    "seconds": 0.16571383306290954,
+    "median_seconds": 0.16705549997277558
+  },
+  "full_update": {
+    "encode_seconds": 0.03185516700614244,
+    "bytes": 142958,
+    "apply_seconds": 0.2065730841131881
+  },
+  "overhead_bytes": {
+    "snapshot_minus_text": 61148,
+    "full_update_minus_text": 38106
+  },
+  "memory": {
+    "after_replay_bytes": 27511456,
+    "after_load_bytes": 27934085,
+    "bytes_per_element_after_replay": 150.900671913995
+  },
+  "peak_rss_bytes": 235864064,
+  "checks": {
+    "plain_list": true,
+    "replay": true,
+    "remote_apply": true,
+    "load": true,
+    "full_update": true,
+    "identical_snapshots": true,
+    "invariants": true
+  },
+  "ok": true
+}

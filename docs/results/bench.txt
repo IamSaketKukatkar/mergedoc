@@ -1,0 +1,28 @@
+ 6:13  up 14 days,  9:35, 1 user, load averages: 6.27 13.04 11.95
+trace: 259,778 edits = 182,315 inserts + 77,463 deletes; final text 104,852 characters
+python 3.12.16 (CPython) on macOS-26.6-arm64-arm-64bit, 10 CPUs, load average [6.27, 13.04, 11.95]
+best of 5 runs for every timing
+
+stage                                             time  notes
+plain Python list (no CRDT), for scale          1777 ms  
+replay all edits into a Text                     483 ms  537,987 edits/s
+same, encoding one update per keystroke         1452 ms  178,948 edits/s, 17.3 bytes/update
+second replica applies those updates            1539 ms  168,841 updates/s
+save snapshot                                     38 ms  166,000 bytes
+load snapshot                                    166 ms  
+encode whole doc as one update                    32 ms  142,958 bytes
+fresh replica applies that update                207 ms  
+
+document: 182,315 elements kept, 77,463 of them tombstones, in 2,509 blocks
+metadata on top of the 104,852-byte text: snapshot +61,148 bytes, full update +38,106 bytes
+python heap held by the document: 27.5 MB after replay (151 bytes per element), 27.9 MB after loading the snapshot
+peak resident memory of this process: 236 MB
+
+check plain_list            ok
+check replay                ok
+check remote_apply          ok
+check load                  ok
+check full_update           ok
+check identical_snapshots   ok
+check invariants            ok
+ 6:14  up 14 days,  9:35, 1 user, load averages: 6.17 12.17 11.68
